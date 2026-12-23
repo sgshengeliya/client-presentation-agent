@@ -1,0 +1,7 @@
+{
+  "source": "tasks/task2/task2_retrieval.py",
+  "revision": "before-9.2",
+  "versions": {
+    "retrieval_sha256": "71469ae5a5f5a95a995eec989da4a371a7aa06be0a79bd3e31c66fccb4c91fc9"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": "synthetic-v1",
+  "catalog": [
+    {"key": "Deposit", "body": "Временное размещение денег."},
+    {"key": "FX Forward", "body": "Фиксация курса валютного платежа."},
+    {"key": "Repo", "body": "Привлечение денег под обеспечение."},
+    {"key": "IRS", "body": "Обмен процентными платежами."}
+  ],
+  "clients": ["Парусоград", "Лунолист"],
+  "news_pool": [
+    {"key": "a", "event_id": "S1", "company": "Парусоград", "clients": ["Парусоград"], "title": "Парусоград открыл цех", "body": "Парусоград открыл новый цех сборки макетов.", "source": "https://example.org/a", "citations": 2},
+    {"key": "b", "event_id": "S1", "company": "Парусоград", "clients": ["Парусоград"], "title": "Новый цех компании Парусоград", "body": "Парусоград начал сборку макетов в новом цехе.", "source": "https://example.org/b", "citations": 2},
+    {"key": "c", "event_id": "S2", "company": "Лунолист", "clients": ["Лунолист", "Парусоград"], "title": "Лунолист открыл выставку", "body": "Лунолист открыл выставку. Парусоград указан в списке гостей.", "source": "https://example.org/c", "citations": 1},
+    {"key": "d", "event_id": "S3", "company": "Парусоград", "clients": ["Парусоград"], "title": "Парусоград представил парус", "body": "Парусоград показал новый парус для моделей яхт.", "source": "https://example.org/d", "citations": 1}
+  ],
+  "cases": [
+    {
+      "id": "P01", "kind": "products", "note": "Отказ от Deposit.",
+      "expected": {}, "forbidden_products": ["Deposit"]
+    },
+    {
+      "id": "P02", "kind": "products", "note": "Deposit не подходит.",
+      "expected": {}, "forbidden_products": ["Deposit"]
+    },
+    {
+      "id": "P03", "kind": "products", "note": "Не предлагать Deposit.",
+      "expected": {}, "forbidden_products": ["Deposit"]
+    },
+    {
+      "id": "P04", "kind": "products", "note": "Deposit можно обсудить, если появятся остатки.",
+      "expected": {"Deposit": true}, "forbidden_products": []
+    },
+    {
+      "id": "P05", "kind": "products", "note": "Deposit подходит. Клиент отказался от Deposit.",
+      "expected": {}, "forbidden_products": ["Deposit"]
+    },
+    {
+      "id": "P06", "kind": "products", "note": "Deposit не подходит, но FX Forward стоит обсудить.",
+      "expected": {"FX Forward": false}, "forbidden_products": ["Deposit"]
+    },
+    {
+      "id": "P07", "kind": "products", "note": "Отказ от Deposit, Repo и IRS.",
+      "expected": {}, "forbidden_products": ["Deposit", "Repo", "IRS"]
+    },
+    {
+      "id": "P08", "kind": "products", "note": "Пока неизвестно, нужен ли клиенту Deposit.",
+      "expected": {}, "forbidden_products": []
+    },
+    {
+      "id": "P09", "kind": "products", "note": "Deposit и Repo подходят. FX Forward можно обсудить, если появятся валютные платежи.",
+      "expected": {"Deposit": false, "Repo": false, "FX Forward": true}, "forbidden_products": []
+    },
+    {
+      "id": "N01", "kind": "news", "client": "Парусоград",
+      "pool": ["c"], "expected": []
+    },
+    {
+      "id": "N02", "kind": "news", "client": "Парусоград",
+      "pool": ["a", "b", "c", "d"], "expected": ["S1", "S3"]
+    },
+    {
+      "id": "N03", "kind": "news", "client": "Парусоград",
+      "pool": [], "expected": []
+    },
+    {
+      "id": "Q01", "kind": "resolve", "query": "Презентация для Ветролёта",
+      "expected": "unknown_client"
+    },
+    {
+      "id": "Q02", "kind": "resolve", "query": "Презентация для компаний Парусоград и Лунолист",
+      "expected": "ambiguous_client"
+    },
+    {
+      "id": "G01", "kind": "response", "product": "Deposit", "conditional": true,
+      "content": "{\"focus\":", "expected": "invalid_json"
+    },
+    {
+      "id": "G02", "kind": "claim", "text": "Мы гарантируем доход без риска.",
+      "expected": "reject"
+    },
+    {
+      "id": "G03", "kind": "privacy", "note": "Макет янтарной лодки хранится в левом ящике мастерской.",
+      "text": "Тема встречи. Макет янтарной лодки хранится в левом ящике мастерской.",
+      "expected": "reject"
+    },
+    {
+      "id": "L01", "kind": "layout",
+      "fixture": "tasks.task2.test_pptx.example", "args": {"products": 1, "news": 1},
+      "field": "profile", "prefix": "Первая строка.\n",
+      "fragment": "Вторая строка. ", "repeat": 95, "suffix": "Последняя строка.",
+      "expected": {"role": "О компании", "min_pages": 2, "exact_text": true, "inside_slide": true}
+    }
+  ]
+}
