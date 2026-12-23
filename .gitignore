@@ -80,5 +80,20 @@ evaluation.md
 comparison.json
 comparison.md
 
-# Примеры ждут отдельного согласования публикации
-/examples/
+# В examples разрешены только перечисленные демонстрационные файлы.
+/examples/**
+!/examples/README.md
+!/examples/task1/
+!/examples/task1/README.md
+!/examples/task1/sectors.png
+!/examples/task1/citations.png
+!/examples/task2/
+!/examples/task2/README.md
+!/examples/task2/svetovoy-parus.pptx
+!/examples/task3/
+!/examples/task3/README.md
+!/examples/task3/synthetic-comparison.md
+!/examples/task3/synthetic-comparison.json
+!/examples/task3/aggregates.json
+
+/tasks/task4/
