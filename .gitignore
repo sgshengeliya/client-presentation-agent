@@ -1,0 +1,84 @@
+# Локальные настройки и секреты. Шаблон без ключа остаётся в проекте.
+.env
+.env.*
+!.env.example
+.envrc
+.secrets
+.secrets.*
+secrets.local.*
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+config.local.*
+*.key
+*.p8
+*.p12
+*.pfx
+*.pkcs12
+*.pkcs8
+*.ppk
+*.jks
+*.keystore
+*private*.pem
+*key.pem
+/tasks/task2/russian_trusted_root_ca.pem
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+
+# Виртуальные окружения
+.venv/
+venv/
+
+# Кеши Python, инструментов проверки и Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Настройки macOS и редакторов
+.DS_Store
+.vscode/
+.idea/
+
+# Временные файлы Office, редакторов и локальные журналы
+~$*
+*.tmp
+*.temp
+*.swp
+*.log
+
+# Исходные данные и результаты всех заданий, включая output/task2/
+/data/
+/output/
+
+# Копии исходных данных и клиентской разметки вне локальных каталогов
+clients.json
+products.json
+internal_notes.json
+news.csv
+news_enriched.csv
+events.csv
+reference.json
+
+# Артефакты клиентских запусков и оценок, сохранённые вне output/
+retrieval.json
+plan.json
+run.json
+presentation.pptx
+raw_response.json
+api_response.json
+evaluation.json
+evaluation.md
+comparison.json
+comparison.md
+
+# Примеры ждут отдельного согласования публикации
+/examples/
