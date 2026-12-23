@@ -80,20 +80,25 @@ evaluation.md
 comparison.json
 comparison.md
 
-# В examples разрешены только перечисленные демонстрационные файлы.
-/examples/**
-!/examples/README.md
-!/examples/task1/
-!/examples/task1/README.md
-!/examples/task1/sectors.png
-!/examples/task1/citations.png
-!/examples/task2/
-!/examples/task2/README.md
-!/examples/task2/svetovoy-parus.pptx
-!/examples/task3/
-!/examples/task3/README.md
-!/examples/task3/synthetic-comparison.md
-!/examples/task3/synthetic-comparison.json
-!/examples/task3/aggregates.json
+# Публикуются только перечисленные результаты. Клиентские PPTX остаются локально.
+/results/**
+!/results/README.md
+!/results/task1/
+!/results/task1/README.md
+!/results/task1/sectors.png
+!/results/task1/citations.png
+!/results/task3/
+!/results/task3/README.md
+!/results/task3/synthetic-comparison.md
+!/results/task3/synthetic-comparison.json
+!/results/task3/aggregates.json
 
 /tasks/task4/
+
+!/results/task2/
+!/results/task2/aeroflot.pptx
+!/results/task2/rzd.pptx
+
+!/results/task2/
+!/results/task2/aeroflot.pptx
+!/results/task2/rzd.pptx
