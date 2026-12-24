@@ -80,16 +80,12 @@ evaluation.md
 comparison.json
 comparison.md
 
-# Публикуются только перечисленные результаты. Клиентские PPTX остаются локально.
+# В results разрешены только перечисленные графики, презентации и JSON.
 /results/**
-!/results/README.md
 !/results/task1/
-!/results/task1/README.md
 !/results/task1/sectors.png
 !/results/task1/citations.png
 !/results/task3/
-!/results/task3/README.md
-!/results/task3/synthetic-comparison.md
 !/results/task3/synthetic-comparison.json
 !/results/task3/aggregates.json
 
